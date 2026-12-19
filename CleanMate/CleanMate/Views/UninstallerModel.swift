@@ -150,7 +150,9 @@ final class UninstallerModel: ObservableObject {
     var restore: ([TrashedItem]) async -> TrashUndo.Result = { await TrashUndo.restore($0, module: "Uninstaller") }
     /// Injected by tests so nothing real goes to the Trash. Arguments: the app (if any), the ticked data.
     /// The app's Homebrew cask and App Store receipt are read again right before it goes.
-    var trash: (URL?, [AppDataEntry]) async throws(Uninstaller.AppTrashError) -> CleanReport = { app, data throws(Uninstaller.AppTrashError) in
+    /// Untyped `throws` on purpose: Combine reflects this class's stored properties, and the metadata of a
+    /// typed-throws function type needs a runtime call macOS 13 lacks (crash at launch). `trashing` narrows it.
+    var trash: (URL?, [AppDataEntry]) async throws -> CleanReport = { app, data in
         try await Uninstaller.trash(app: app, data: data, cask: app.flatMap { HomebrewCasks.cask(for: $0) },
                                     appStore: app.map(Uninstaller.hasAppStoreReceipt) ?? false)
     }
@@ -691,7 +693,9 @@ final class UninstallerModel: ObservableObject {
     private func trashing(_ run: TrashRun, app: URL?, data: [AppDataEntry]) async -> Result<CleanReport, Uninstaller.AppTrashError> {
         let trash = trash
         return await TrashRun.$current.withValue(run) {
-            do throws(Uninstaller.AppTrashError) { return .success(try await trash(app, data)) } catch { return .failure(error) }
+            do { return .success(try await trash(app, data)) } catch {
+                return .failure(error as? Uninstaller.AppTrashError ?? .notTrashed)
+            }
         }
     }
 
