@@ -1,6 +1,6 @@
 cask "cleanmate" do
-  version "1.12"
-  sha256 "c713b8f2df1001208d59cc69e78e82ba8bb83acb4e1f5ac9e4bb67a0ff62a1de"
+  version "1.13"
+  sha256 "2073cbd075be4f86922dc9f3521f91b520ad9d636d065e9b1d014d97b9437116"
 
   url "https://github.com/homielab/cleanmate-macos/releases/download/v#{version}/CleanMate-#{version}.dmg"
   name "CleanMate"

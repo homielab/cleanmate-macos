@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.13] - 2026-12-19
+
 ### Fixed
 - CleanMate no longer crashes at launch on macOS 13 Ventura.
 
