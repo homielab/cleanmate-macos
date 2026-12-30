@@ -9,10 +9,10 @@ struct LaunchAgentsTests {
     var policy: SafetyPolicy { SafetyPolicy(home: home, temp: root.appending(path: "tmp")) }
 
     @Test func parsesLaunchctlList() {
-        let output = "PID\tStatus\tLabel\n50336\t0\tme.limcare.tunnel\n-\t0\tcom.ollama.ollama\n-\t-9\tcom.apple.progressd\n"
+        let output = "PID\tStatus\tLabel\n50336\t0\tme.example.tunnel\n-\t0\tcom.ollama.ollama\n-\t-9\tcom.apple.progressd\n"
         let (loaded, pids) = LaunchAgents.parseList(output)
-        #expect(loaded == ["me.limcare.tunnel", "com.ollama.ollama", "com.apple.progressd"])
-        #expect(pids == ["me.limcare.tunnel": 50336])
+        #expect(loaded == ["me.example.tunnel", "com.ollama.ollama", "com.apple.progressd"])
+        #expect(pids == ["me.example.tunnel": 50336])
     }
 
     @Test func parsesPrintDisabled() {

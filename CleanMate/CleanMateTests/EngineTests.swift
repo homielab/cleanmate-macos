@@ -1062,7 +1062,7 @@ struct DeveloperToolsTests {
         {"CreatedAt":"2026-10-19 11:43:56 +0700 +07","ID":"--force","Image":"redis","Names":"odd","Size":"1kB","State":"exited","Status":"Exited"}\
         ],"Volumes":[\
         {"Driver":"local","Labels":"com.docker.volume.anonymous=","Links":"0","Name":"\(hex)","Size":"314.7MB"},\
-        {"Driver":"local","Labels":"","Links":"0","Name":"limcare_pgdata","Size":"48MB"},\
+        {"Driver":"local","Labels":"","Links":"0","Name":"myapp_pgdata","Size":"48MB"},\
         {"Driver":"local","Labels":"","Links":"1","Name":"in-use","Size":"3.7GB"},\
         {"Driver":"local","Labels":"","Links":"2","Name":"pgdata","Size":"1GB"},\
         {"Driver":"local","Labels":"","Links":"1","Name":"nobody","Size":"1GB"},\
@@ -1077,11 +1077,11 @@ struct DeveloperToolsTests {
         #expect(containers.map(\.size) == [0, 16_000, 1_000] && containers.allSatisfy { $0.lockReason == nil })
         #expect(containers[1].date == DeveloperTools.dockerDate("2026-10-19 11:43:56 +0700 +07") && containers[1].date != nil)
         let volumes = DeveloperTools.dockerUnusedVolumes(in: output)
-        #expect(volumes.map(\.url.absoluteString) == ["docker-volume:\(hex)", "docker-volume:limcare_pgdata",
+        #expect(volumes.map(\.url.absoluteString) == ["docker-volume:\(hex)", "docker-volume:myapp_pgdata",
                                                      "docker-volume:pgdata", "docker-volume:\(hex.dropLast(2))zz"])
         #expect(volumes[0].title?.hasPrefix(String(hex.prefix(12)) + " · ") == true && volumes[0].title?.hasSuffix(" · local") == true)
         #expect(volumes[0].title != String(hex.prefix(12)) + " · local") // marked anonymous
-        #expect(volumes[1].title == "limcare_pgdata · local" && volumes[1].size == 48_000_000 && volumes[1].lockReason == nil)
+        #expect(volumes[1].title == "myapp_pgdata · local" && volumes[1].size == 48_000_000 && volumes[1].lockReason == nil)
         // Only stopped containers mount it: locked, naming them; "in-use" (a running one) and "nobody" (no container
         // found) are left out.
         #expect(volumes[2].lockReason?.contains("db-1, gone") == true && volumes[2].size == 1_000_000_000)
