@@ -182,6 +182,14 @@ for code in "$APP" "$HELPER"; do
   fi
 done
 
+# Foundation's own Date <= and >= are missing on macOS 27.2 betas: calling them crashes (see DateComparison.swift).
+for code in "$APP/Contents/MacOS/$APP_NAME" "$HELPER"; do
+  SYMBOLS="$(nm -arch all -u "$code")"
+  [[ "$SYMBOLS" != *'_$s10Foundation4DateV2geoiySbAC_ACtFZ'* && "$SYMBOLS" != *'_$s10Foundation4DateV2leoiySbAC_ACtFZ'* ]] || {
+    echo "Calls Foundation's back-deployed Date comparison: $code" >&2; exit 1
+  }
+done
+
 if [[ $SKIP_NOTARIZE -eq 0 ]]; then
   echo "==> Notarize app"
   ditto -c -k --keepParent "$APP" "$OUT/$APP_NAME.zip"

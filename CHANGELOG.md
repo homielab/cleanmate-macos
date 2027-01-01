@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Scanning no longer crashes, in the app and with `cleanmate scan`, on beta versions of macOS 27.2.
+
 ## [1.13] - 2026-12-19
 
 ### Fixed
